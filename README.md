@@ -19,6 +19,12 @@ Docker:
 $ docker run --rm -p '9055:9055' thej6s/brother-exporter
 ```
 
+The image is also available from the GitHub Container Registry:
+
+```bash
+$ docker run --rm -p '9055:9055' ghcr.io/j6s/brother-exporter
+```
+
 ## Example prometheus configuration
 
 ```yaml
