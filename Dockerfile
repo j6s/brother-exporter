@@ -1,13 +1,14 @@
-FROM golang:1.15 as builder
+FROM golang:1.27-alpine3.25 AS builder
 
-COPY . /build
 WORKDIR /build
-RUN go build -o /brother-exporter /build/main.go
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /brother-exporter .
 
 
-FROM alpine:3.15
+FROM alpine:3.25
 
-RUN apk add --no-cache libc6-compat
 COPY --from=builder /brother-exporter /usr/local/bin/brother-exporter
 
-ENTRYPOINT brother-exporter
+ENTRYPOINT ["brother-exporter"]
